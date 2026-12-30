@@ -10,7 +10,7 @@ on:
       variant:
         description: 'ST7735_128X160'
         required: false
-        default: 'ST7735_128X160'
+        default: ''
       language:
         description: '语言'
         required: false
