@@ -29,7 +29,7 @@ jobs:
 
       - name: Build firmware
         run: |
-          source /opt/esp/idf/export.sh
+          . /opt/esp/idf/export.sh
           if [ -n "${{ github.event.inputs.variant }}" ]; then
             python3 scripts/build.py "${{ github.event.inputs.board }}" --name "${{ github.event.inputs.variant }}" --language "${{ github.event.inputs.language }}"
           else
