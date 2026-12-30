@@ -1,0 +1,45 @@
+name: Build My Xiaozhi (Custom)
+
+on:
+  workflow_dispatch:
+    inputs:
+      board:
+        description: '板型目录名 (main/boards/下的文件夹名)'
+        required: true
+        default: 'bread-compact-wifi-lcd'
+      variant:
+        description: 'ST7735_128X160'
+        required: false
+        default: 'ST7735_128X160'
+      language:
+        description: '语言'
+        required: false
+        default: 'zh-CN'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: espressif/idf:release-v6.0
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build firmware
+        run: |
+          source /opt/esp/idf/export.sh
+          if [ -n "${{ github.event.inputs.variant }}" ]; then
+            python3 scripts/build.py "${{ github.event.inputs.board }}" --name "${{ github.event.inputs.variant }}" --language "${{ github.event.inputs.language }}"
+          else
+            python3 scripts/build.py "${{ github.event.inputs.board }}" --language "${{ github.event.inputs.language }}"
+          fi
+
+      - name: Upload merged binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: xiaozhi-merged-firmware
+          path: |
+            build/merged-binary.bin
+            build/xiaozhi.bin
